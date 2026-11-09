@@ -4,6 +4,7 @@ import lombok.Getter;
 import org.bukkit.Bukkit;
 
 import java.util.*;
+import java.util.logging.Level;
 
 @Getter
 public class VersionMatcher {
@@ -29,17 +30,24 @@ public class VersionMatcher {
 	@Getter
 	private static boolean isNautilusAvailable, isHappyGhastAvailable;
 
+	// 26.3.build.2657-stable
 	public static void initAvailability() {
-		final String version = Bukkit.getBukkitVersion().split("-")[0];
+		final String version = Bukkit.getBukkitVersion().split("-")[0].split("\\.build")[0];
 
 		try {
 			String[] parts = version.split("\\.");
-			int major = Integer.parseInt(parts[1]);
-			int minor = parts.length > 2 ? Integer.parseInt(parts[2]) : 0;
+			int major = Integer.parseInt(parts[0]);
+			int minor = parts.length > 1 ? Integer.parseInt(parts[1]) : 0;
+			int patch = parts.length > 2 ? Integer.parseInt(parts[2]) : 0;
 
-			isHappyGhastAvailable = major > 21 || (major == 21 && minor >= 6);
-			isNautilusAvailable = major > 21 || (major == 21 && minor >= 11);
-		}catch(Exception ignored) {
+			isHappyGhastAvailable = major > 1 || (minor == 21 && patch >= 6);
+			isNautilusAvailable = major > 1 || (minor == 21 && patch >= 11);
+		} catch(Exception ignored) {
+			SmartSaddle.instance.getLogger().log(Level.INFO, "VersionMatcher failed to initialize, MC version string:" + Bukkit.getBukkitVersion());
+			if (!version.startsWith("1.")) { // if it's one of the new version styles we can just assume those are available.
+				isHappyGhastAvailable = true;
+				isNautilusAvailable = true;
+			}
 		}
 	}
 

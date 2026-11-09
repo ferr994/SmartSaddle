@@ -26,9 +26,11 @@ public final class SmartSaddle extends JavaPlugin {
 
 	@Getter
 	private final NamespacedKey ownerKey = new NamespacedKey(this, "owner");
+	public static SmartSaddle instance;
 
 	@Override
 	public void onEnable() {
+		instance = this;
 		VersionMatcher.initAvailability();
 		this.entityData = VersionMatcher.match();
 		this.wrapperUtils = new WrapperUtils(this);
