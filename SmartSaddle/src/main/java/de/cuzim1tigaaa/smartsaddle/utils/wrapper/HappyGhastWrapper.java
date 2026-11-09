@@ -2,8 +2,6 @@ package de.cuzim1tigaaa.smartsaddle.utils.wrapper;
 
 import com.google.gson.*;
 import de.cuzim1tigaaa.smartsaddle.SmartSaddle;
-import de.tr7zw.nbtapi.NBT;
-import de.tr7zw.nbtapi.iface.ReadWriteNBT;
 import org.bukkit.Location;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.EntityType;
@@ -33,10 +31,10 @@ public class HappyGhastWrapper implements EntityWrapper<HappyGhast> {
 				EntityWrapper.getOrDefault(jsonObject, WrapperUtils.MAX_HEALTH, plugin.getEntityData().getMaxHealth(happyGhast)).getAsDouble());
 		happyGhast.setHealth(EntityWrapper.getOrDefault(jsonObject, WrapperUtils.HEALTH, happyGhast.getHealth()).getAsDouble());
 
-		ReadWriteNBT nbt = NBT.parseNBT(
-				EntityWrapper.getOrDefault(jsonObject, WrapperUtils.INVENTORY, "").getAsString());
-		ItemStack item = NBT.itemStackFromNBT(nbt);
-		happyGhast.getEquipment().setItem(EquipmentSlot.BODY, item);
+		// ReadWriteNBT nbt = NBT.parseNBT(
+		// 		EntityWrapper.getOrDefault(jsonObject, WrapperUtils.INVENTORY, "").getAsString());
+		// ItemStack item = NBT.itemStackFromNBT(nbt);
+		// happyGhast.getEquipment().setItem(EquipmentSlot.BODY, item);
 
 		return happyGhast;
 	}
@@ -52,7 +50,7 @@ public class HappyGhastWrapper implements EntityWrapper<HappyGhast> {
 		jsonObject.addProperty(WrapperUtils.HEALTH, src.getHealth());
 
 		ItemStack harness = src.getEquipment().getItem(EquipmentSlot.BODY);
-		jsonObject.addProperty(WrapperUtils.INVENTORY, NBT.itemStackToNBT(harness).toString());
+		// jsonObject.addProperty(WrapperUtils.INVENTORY, NBT.itemStackToNBT(harness).toString());
 
 		return jsonObject;
 	}

@@ -29,12 +29,6 @@ public final class SmartSaddle extends JavaPlugin {
 
 	@Override
 	public void onEnable() {
-		if(!Bukkit.getServer().getPluginManager().isPluginEnabled("NBTAPI")) {
-			getLogger().severe("NBTAPI is not installed but required! Disabling SmartSaddle...");
-			Bukkit.getServer().getPluginManager().disablePlugin(this);
-			return;
-		}
-
 		VersionMatcher.initAvailability();
 		this.entityData = VersionMatcher.match();
 		this.wrapperUtils = new WrapperUtils(this);

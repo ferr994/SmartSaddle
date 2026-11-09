@@ -2,8 +2,6 @@ package de.cuzim1tigaaa.smartsaddle.utils.wrapper;
 
 import com.google.gson.*;
 import de.cuzim1tigaaa.smartsaddle.SmartSaddle;
-import de.tr7zw.nbtapi.NBT;
-import de.tr7zw.nbtapi.iface.ReadWriteNBT;
 import org.bukkit.*;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.*;
@@ -38,10 +36,10 @@ public class NautilusWrapper implements EntityWrapper<AbstractNautilus> {
 		nautilus.setHealth(EntityWrapper.getOrDefault(jsonObject, WrapperUtils.HEALTH, nautilus.getHealth()).getAsDouble());
 		nautilus.setTamed(true);
 
-		ReadWriteNBT nbt = NBT.parseNBT(
-				EntityWrapper.getOrDefault(jsonObject, WrapperUtils.INVENTORY, NBT.itemStackArrayToNBT(new ItemStack[0])).getAsString());
-		ItemStack[] contents = NBT.itemStackArrayFromNBT(nbt);
-		nautilus.getInventory().setContents(contents);
+		// ReadWriteNBT nbt = NBT.parseNBT(
+		// 		EntityWrapper.getOrDefault(jsonObject, WrapperUtils.INVENTORY, NBT.itemStackArrayToNBT(new ItemStack[0])).getAsString());
+		// ItemStack[] contents = NBT.itemStackArrayFromNBT(nbt);
+		// nautilus.getInventory().setContents(contents);
 		return nautilus;
 	}
 
@@ -56,7 +54,7 @@ public class NautilusWrapper implements EntityWrapper<AbstractNautilus> {
 		jsonObject.addProperty(WrapperUtils.HEALTH, src.getHealth());
 
 		ItemStack[] inventory = src.getInventory().getContents();
-		jsonObject.addProperty(WrapperUtils.INVENTORY, NBT.itemStackArrayToNBT(inventory).toString());
+		// jsonObject.addProperty(WrapperUtils.INVENTORY, NBT.itemStackArrayToNBT(inventory).toString());
 
 		if(src instanceof ZombieNautilus zombieNautilus) {
 			NamespacedKey key = ((Keyed) zombieNautilus.getVariant()).getKey();
