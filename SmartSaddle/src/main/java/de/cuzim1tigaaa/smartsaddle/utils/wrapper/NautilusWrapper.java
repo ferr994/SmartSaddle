@@ -36,10 +36,12 @@ public class NautilusWrapper implements EntityWrapper<AbstractNautilus> {
 		nautilus.setHealth(EntityWrapper.getOrDefault(jsonObject, WrapperUtils.HEALTH, nautilus.getHealth()).getAsDouble());
 		nautilus.setTamed(true);
 
-		// ReadWriteNBT nbt = NBT.parseNBT(
-		// 		EntityWrapper.getOrDefault(jsonObject, WrapperUtils.INVENTORY, NBT.itemStackArrayToNBT(new ItemStack[0])).getAsString());
-		// ItemStack[] contents = NBT.itemStackArrayFromNBT(nbt);
-		// nautilus.getInventory().setContents(contents);
+		if (jsonObject.has(WrapperUtils.INVENTORY)) {
+			JsonArray InventoryJson = jsonObject.get(WrapperUtils.INVENTORY).getAsJsonArray();
+			ItemStack[] contents = EntityWrapper.deserializeItemStackArr(InventoryJson);
+			nautilus.getInventory().setContents(contents);
+		}
+
 		return nautilus;
 	}
 
@@ -54,7 +56,8 @@ public class NautilusWrapper implements EntityWrapper<AbstractNautilus> {
 		jsonObject.addProperty(WrapperUtils.HEALTH, src.getHealth());
 
 		ItemStack[] inventory = src.getInventory().getContents();
-		// jsonObject.addProperty(WrapperUtils.INVENTORY, NBT.itemStackArrayToNBT(inventory).toString());
+		JsonArray inventoryJson = EntityWrapper.serializeItemStackArr(inventory);
+		jsonObject.add(WrapperUtils.INVENTORY, inventoryJson);
 
 		if(src instanceof ZombieNautilus zombieNautilus) {
 			NamespacedKey key = ((Keyed) zombieNautilus.getVariant()).getKey();

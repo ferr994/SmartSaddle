@@ -2,6 +2,7 @@ package de.cuzim1tigaaa.smartsaddle.utils.wrapper;
 
 import com.google.gson.*;
 import de.cuzim1tigaaa.smartsaddle.SmartSaddle;
+
 import org.bukkit.Location;
 import org.bukkit.entity.*;
 import org.bukkit.inventory.InventoryHolder;
@@ -40,10 +41,12 @@ public class HorseWrapper implements EntityWrapper<AbstractHorse> {
 		horse.setHealth(EntityWrapper.getOrDefault(jsonObject, WrapperUtils.HEALTH, horse.getHealth()).getAsDouble());
 		horse.setTamed(true);
 
-		// ReadWriteNBT nbt = NBT.parseNBT(
-		// 		EntityWrapper.getOrDefault(jsonObject, WrapperUtils.INVENTORY, NBT.itemStackArrayToNBT(new ItemStack[0])).getAsString());
-		// ItemStack[] contents = NBT.itemStackArrayFromNBT(nbt);
-		// horse.getInventory().setContents(contents);
+		if (jsonObject.has(WrapperUtils.INVENTORY)) {
+			JsonArray InventoryJson = jsonObject.get(WrapperUtils.INVENTORY).getAsJsonArray();
+			ItemStack[] contents = EntityWrapper.deserializeItemStackArr(InventoryJson);
+			horse.getInventory().setContents(contents);
+		}
+
 		return horse;
 	}
 
@@ -58,7 +61,8 @@ public class HorseWrapper implements EntityWrapper<AbstractHorse> {
 		jsonObject.addProperty(WrapperUtils.HEALTH, src.getHealth());
 
 		ItemStack[] inventory = src.getInventory().getContents();
-		//jsonObject.addProperty(WrapperUtils.INVENTORY, NBT.itemStackArrayToNBT(inventory).toString());
+		JsonArray inventoryJson = EntityWrapper.serializeItemStackArr(inventory);
+		jsonObject.add(WrapperUtils.INVENTORY, inventoryJson);
 
 		if(src instanceof Horse horse) {
 			jsonObject.addProperty(WrapperUtils.STYLE, horse.getStyle().name());
