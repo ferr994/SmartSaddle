@@ -3,6 +3,8 @@ package de.cuzim1tigaaa.smartsaddle.utils.wrapper;
 import com.google.gson.*;
 
 import de.cuzim1tigaaa.smartsaddle.SmartSaddle;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.TextComponent;
 
 import org.bukkit.Location;
 import org.bukkit.attribute.Attribute;
@@ -25,7 +27,7 @@ public class HappyGhastWrapper implements EntityWrapper<HappyGhast> {
 
 		HappyGhast happyGhast = (HappyGhast) location.getWorld().spawnEntity(location, type);
 
-		happyGhast.setCustomName(EntityWrapper.getOrDefault(jsonObject, WrapperUtils.NAME, "").getAsString());
+		happyGhast.customName(Component.text(EntityWrapper.getOrDefault(jsonObject, WrapperUtils.NAME, "").getAsString()));
 		happyGhast.setLoveModeTicks(EntityWrapper.getOrDefault(jsonObject, WrapperUtils.LOVE_MODE_TICKS, happyGhast.getLoveModeTicks()).getAsInt());
 		plugin.getEntityData().getMovementSpeed(happyGhast).setBaseValue(
 				EntityWrapper.getOrDefault(jsonObject, WrapperUtils.SPEED, plugin.getEntityData().getMovementSpeed(happyGhast)).getAsDouble());
@@ -45,7 +47,7 @@ public class HappyGhastWrapper implements EntityWrapper<HappyGhast> {
 	public JsonElement serialize(HappyGhast src) {
 		JsonObject jsonObject = new JsonObject();
 		jsonObject.addProperty(WrapperUtils.TYPE, src.getType().name());
-		jsonObject.addProperty(WrapperUtils.NAME, src.getCustomName() == null ? "" : src.getCustomName());
+		jsonObject.addProperty(WrapperUtils.NAME, src.customName() == null ? "" : (src.customName() instanceof TextComponent txtcmp ? txtcmp.content() : "" ));
 		jsonObject.addProperty(WrapperUtils.LOVE_MODE_TICKS, src.getLoveModeTicks());
 		jsonObject.addProperty(WrapperUtils.SPEED, src.getAttribute(Attribute.MOVEMENT_SPEED).getBaseValue());
 		jsonObject.addProperty(WrapperUtils.MAX_HEALTH, src.getAttribute(Attribute.MAX_HEALTH).getValue());

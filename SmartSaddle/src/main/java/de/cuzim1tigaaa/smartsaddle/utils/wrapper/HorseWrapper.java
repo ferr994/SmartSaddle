@@ -7,6 +7,8 @@ import org.bukkit.Location;
 import org.bukkit.entity.*;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.TextComponent;
 
 public class HorseWrapper implements EntityWrapper<AbstractHorse> {
 
@@ -31,7 +33,7 @@ public class HorseWrapper implements EntityWrapper<AbstractHorse> {
 		if(horse instanceof ChestedHorse chestedHorse)
 			chestedHorse.setCarryingChest(EntityWrapper.getOrDefault(jsonObject, WrapperUtils.IS_CARRYING_CHEST, false).getAsBoolean());
 
-		horse.setCustomName(EntityWrapper.getOrDefault(jsonObject, WrapperUtils.NAME, "").getAsString());
+		horse.customName(Component.text(EntityWrapper.getOrDefault(jsonObject, WrapperUtils.NAME, "").getAsString()));
 		horse.setJumpStrength(EntityWrapper.getOrDefault(jsonObject, WrapperUtils.JUMP_STRENGTH, horse.getJumpStrength()).getAsDouble());
 		horse.setLoveModeTicks(EntityWrapper.getOrDefault(jsonObject, WrapperUtils.LOVE_MODE_TICKS, horse.getLoveModeTicks()).getAsInt());
 		plugin.getEntityData().getMovementSpeed(horse).setBaseValue(
@@ -53,7 +55,7 @@ public class HorseWrapper implements EntityWrapper<AbstractHorse> {
 	public JsonElement serialize(AbstractHorse src) {
 		JsonObject jsonObject = new JsonObject();
 		jsonObject.addProperty(WrapperUtils.TYPE, src.getType().name());
-		jsonObject.addProperty(WrapperUtils.NAME, src.getCustomName() == null ? "" : src.getCustomName());
+		jsonObject.addProperty(WrapperUtils.NAME, src.customName() == null ? "" : (src.customName() instanceof TextComponent txtcmp ? txtcmp.content() : "" ));
 		jsonObject.addProperty(WrapperUtils.JUMP_STRENGTH, src.getJumpStrength());
 		jsonObject.addProperty(WrapperUtils.LOVE_MODE_TICKS, src.getLoveModeTicks());
 		jsonObject.addProperty(WrapperUtils.SPEED, plugin.getEntityData().getMovementSpeed(src).getBaseValue());

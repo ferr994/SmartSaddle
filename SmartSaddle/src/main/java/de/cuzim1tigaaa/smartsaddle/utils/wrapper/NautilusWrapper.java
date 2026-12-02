@@ -4,6 +4,8 @@ import com.google.gson.*;
 import de.cuzim1tigaaa.smartsaddle.SmartSaddle;
 import io.papermc.paper.registry.RegistryAccess;
 import io.papermc.paper.registry.RegistryKey;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.TextComponent;
 
 import org.bukkit.*;
 import org.bukkit.attribute.Attribute;
@@ -30,7 +32,7 @@ public class NautilusWrapper implements EntityWrapper<AbstractNautilus> {
 			default -> throw new JsonParseException("Invalid nautilus type: " + type);
 		}
 
-		nautilus.setCustomName(EntityWrapper.getOrDefault(jsonObject, WrapperUtils.NAME, "").getAsString());
+		nautilus.customName(Component.text(EntityWrapper.getOrDefault(jsonObject, WrapperUtils.NAME, "").getAsString()));
 		nautilus.setLoveModeTicks(EntityWrapper.getOrDefault(jsonObject, WrapperUtils.LOVE_MODE_TICKS, nautilus.getLoveModeTicks()).getAsInt());
 		plugin.getEntityData().getMovementSpeed(nautilus).setBaseValue(
 				EntityWrapper.getOrDefault(jsonObject, WrapperUtils.SPEED, plugin.getEntityData().getMovementSpeed(nautilus)).getAsDouble());
@@ -52,7 +54,7 @@ public class NautilusWrapper implements EntityWrapper<AbstractNautilus> {
 	public JsonElement serialize(AbstractNautilus src) {
 		JsonObject jsonObject = new JsonObject();
 		jsonObject.addProperty(WrapperUtils.TYPE, src.getType().name());
-		jsonObject.addProperty(WrapperUtils.NAME, src.getCustomName() == null ? "" : src.getCustomName());
+		jsonObject.addProperty(WrapperUtils.NAME, src.customName() == null ? "" : (src.customName() instanceof TextComponent txtcmp ? txtcmp.content() : "" ));
 		jsonObject.addProperty(WrapperUtils.LOVE_MODE_TICKS, src.getLoveModeTicks());
 		jsonObject.addProperty(WrapperUtils.SPEED, src.getAttribute(Attribute.MOVEMENT_SPEED).getBaseValue());
 		jsonObject.addProperty(WrapperUtils.MAX_HEALTH, src.getAttribute(Attribute.MAX_HEALTH).getValue());
