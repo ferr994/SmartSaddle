@@ -24,7 +24,7 @@ public class HorseWrapper implements EntityWrapper<AbstractHorse> {
 		switch(type) {
 			case HORSE -> horse = deserializeHorse(horse, jsonObject);
 			case SKELETON_HORSE -> horse = deserializeSkeletonHorse(horse, jsonObject);
-			case ZOMBIE_HORSE, DONKEY, MULE, CAMEL, LLAMA, TRADER_LLAMA -> {}
+			case ZOMBIE_HORSE, DONKEY, MULE, CAMEL, CAMEL_HUSK, LLAMA, TRADER_LLAMA -> {}
 			default -> throw new JsonParseException("Invalid horse type: " + type);
 		}
 

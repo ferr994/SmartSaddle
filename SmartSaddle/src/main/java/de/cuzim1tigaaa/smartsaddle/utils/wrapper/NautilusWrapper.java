@@ -2,6 +2,9 @@ package de.cuzim1tigaaa.smartsaddle.utils.wrapper;
 
 import com.google.gson.*;
 import de.cuzim1tigaaa.smartsaddle.SmartSaddle;
+import io.papermc.paper.registry.RegistryAccess;
+import io.papermc.paper.registry.RegistryKey;
+
 import org.bukkit.*;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.*;
@@ -80,7 +83,7 @@ public class NautilusWrapper implements EntityWrapper<AbstractNautilus> {
 	private ZombieNautilus deserializeZombieNautilus(AbstractNautilus abstractNautilus, JsonObject jsonObject) {
 		ZombieNautilus zNautilus = (ZombieNautilus) abstractNautilus;
 		String variant = EntityWrapper.getOrDefault(jsonObject, WrapperUtils.VARIANT, "temperate").getAsString();
-		zNautilus.setVariant(Registry.ZOMBIE_NAUTILUS_VARIANT.get(new NamespacedKey(plugin, variant)));
+		zNautilus.setVariant(RegistryAccess.registryAccess().getRegistry(RegistryKey.ZOMBIE_NAUTILUS_VARIANT).get(new NamespacedKey("minecraft", variant)));
 		return zNautilus;
 	}
 }
